@@ -16,6 +16,22 @@ class CoinPackage extends Model
         'display_order',
     ];
 
+    public static function boot()
+    {
+        parent::boot();
+        static::addGlobalScope('order', function ($query) {
+            $query->orderBy('display_order', 'asc');
+        });
+        static::creating(function ($model) {
+            $model->display_order = static::max('display_order') + 1;
+        });
+//        static::updating(function ($model) {
+//            $model->display_order = static::max('display_order') + 1;
+//        });
+        static::deleting(function ($model) {
+            self::where('display_order', '>', $model->display_order)->decrement('display_order');
+        });
+    }
 
     public function coinTopUps(): HasMany
     {

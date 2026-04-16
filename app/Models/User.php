@@ -38,6 +38,15 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public static function boot(): void
+    {
+        parent::boot();
+
+        static::created(function (User $user) {
+            $user->wallet()->create();
+        });
+    }
+
     public function wallet(): HasOne
     {
         return $this->hasOne(Wallet::class);

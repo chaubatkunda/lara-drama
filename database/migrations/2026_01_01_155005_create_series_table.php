@@ -12,6 +12,7 @@ return new class extends Migration {
             $table->foreignId('genre_id')->constrained('genres');
             $table->string('title');
             $table->string('slug')->unique();
+            $table->text('description')->nullable();
             $table->string('thumbnail');
             $table->string('age_rating');
             $table->string('release_year');

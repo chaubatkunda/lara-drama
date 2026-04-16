@@ -13,6 +13,7 @@ class Series extends Model
         'title',
         'slug',
         'thumbnail',
+        'description',
         'age_rating',
         'release_year',
         'is_trending',
